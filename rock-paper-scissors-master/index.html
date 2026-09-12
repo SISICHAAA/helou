@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <title>Rock Paper Scissors</title>
+</head>
+<body>
+
+  <!-- Score Board -->
+  <div class="header">
+    <div class="logo" id="logo-text">
+      <p>ROCK</p>
+      <p>PAPER</p>
+      <p>SCISSORS</p>
+    </div>
+    <div class="score-box">
+      <p>SCORE</p>
+      <h1 id="score">0</h1>
+    </div>
+  </div>
+
+  <!-- Mode Switcher -->
+  <div class="mode-toggle">
+    <button onclick="toggleBonusMode()">Toggle Bonus Mode (Lizard Spock)</button>
+  </div>
+
+  <!-- Step 1: Picker Area -->
+  <div id="picker" class="picker-container">
+    <img id="bg-shape" src="images/bg-triangle.svg" class="triangle-bg" alt="bg">
+    
+    <!-- Original Buttons -->
+    <button class="btn paper" onclick="play('paper')">
+      <div class="icon-box"><img src="images/icon-paper.svg" alt="paper"></div>
+    </button>
+    <button class="btn scissors" onclick="play('scissors')">
+      <div class="icon-box"><img src="images/icon-scissors.svg" alt="scissors"></div>
+    </button>
+    <button class="btn rock" onclick="play('rock')">
+      <div class="icon-box"><img src="images/icon-rock.svg" alt="rock"></div>
+    </button>
+
+    <!-- Bonus Buttons (Hidden by default) -->
+    <button class="btn lizard bonus-btn" onclick="play('lizard')" style="display: none;">
+      <div class="icon-box"><img src="images/icon-lizard.svg" alt="lizard"></div>
+    </button>
+    <button class="btn spock bonus-btn" onclick="play('spock')" style="display: none;">
+      <div class="icon-box"><img src="images/icon-spock.svg" alt="spock"></div>
+    </button>
+  </div>
+
+  <!-- Step 2: Results Area -->
+  <div id="results" class="results-container" style="display: none;">
+    <div class="pick-col">
+      <p>YOU PICKED</p>
+      <div id="player-slot"></div>
+    </div>
+
+    <div class="message-col">
+      <h1 id="result-text">YOU WIN</h1>
+      <button onclick="resetGame()">PLAY AGAIN</button>
+    </div>
+
+    <div class="pick-col">
+      <p>THE HOUSE PICKED</p>
+      <div id="house-slot"></div>
+    </div>
+  </div>
+
+  <!-- Rules Button -->
+  <div class="footer">
+    <button class="btn-rules" onclick="openRules()">RULES</button>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>RULES</h2>
+        <span class="close-btn" onclick="closeRules()">&times;</span>
+      </div>
+      <img id="rules-img" src="images/image-rules.svg" alt="rules">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
